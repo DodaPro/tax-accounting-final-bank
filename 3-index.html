@@ -1,0 +1,1826 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بنك أسئلة محاسبة ضريبية - الجزء الثاني - د/ مصطفى محمود</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MathJax for rendering Mathematical Equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [
+            ["$", "$"],
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["$$", "$$"],
+            ["\\[", "\\]"],
+          ],
+        },
+        svg: { fontCache: "global" },
+      };
+    </script>
+    <script
+      type="text/javascript"
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    ></script>
+
+    <style>
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family: "Tajawal", sans-serif;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      .tab-btn.active {
+        border-bottom: 3px solid #3b82f6;
+        color: #3b82f6;
+        font-weight: 800;
+      }
+      .dark .tab-btn.active {
+        border-bottom-color: #60a5fa;
+        color: #60a5fa;
+      }
+      .math-text {
+        direction: ltr !important;
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+        font-family: serif;
+        font-size: 1.1em;
+      }
+      .math-text mjx-container {
+        max-width: 100% !important;
+      }
+      .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      #essay-container .math-text {
+        direction: rtl !important;
+        display: block;
+        text-align: right;
+        line-height: 2.1;
+        white-space: normal;
+      }
+      #essay-container .math-text mjx-container {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 0.92em !important;
+      }
+      #essay-container .math-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      #essay-container .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .essay-text {
+        direction: rtl;
+        text-align: right;
+        line-height: 2.1;
+        word-spacing: 0.05em;
+      }
+      .essay-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      .essay-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .answer-box {
+        display: block;
+        padding-bottom: 2px;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      .question-card {
+        /* animation removed: a paused/throttled animation could leave a card invisible */
+        transition: box-shadow 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 antialiased selection:bg-blue-200 dark:selection:bg-blue-900 w-full overflow-x-hidden"
+  >
+    <!-- Header (Compact & Mobile Friendly) -->
+    <header
+      class="bg-white dark:bg-slate-800 shadow-sm sticky top-0 z-50 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div
+        class="max-w-7xl mx-auto px-3 py-2 sm:px-6 lg:px-8 flex justify-between items-center gap-2"
+      >
+        <div class="flex-1 overflow-hidden">
+          <h1
+            class="text-base sm:text-xl md:text-2xl font-extrabold text-blue-800 dark:text-blue-400 truncate"
+          >
+            بنك محاسبة ضريبية
+          </h1>
+          <p
+            class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"
+          >
+            الجزء الثاني (بعد الميد ترم) · د/ مصطفى محمود
+          </p>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-3">
+          <button
+            onclick="toggleDarkMode()"
+            id="theme-toggle"
+            class="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+            title="تغيير المظهر"
+          >
+            🌙
+          </button>
+          <div
+            class="bg-blue-50 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 px-2 sm:px-4 py-1 sm:py-1.5 rounded-lg font-bold text-xs sm:text-sm border border-blue-200 dark:border-blue-800 whitespace-nowrap"
+          >
+            النتيجة:
+            <span
+              id="score-counter"
+              class="text-blue-600 dark:text-blue-400 text-sm sm:text-base"
+              >0</span
+            >
+          </div>
+          <button
+            onclick="resetProgress()"
+            class="p-1.5 sm:p-2 px-2 sm:px-3 rounded-lg bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/50 transition font-bold text-xs sm:text-sm flex items-center gap-1"
+          >
+            <span>🔄</span> <span class="hidden sm:inline">تصفير</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav
+      class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-sm overflow-x-auto sticky top-[52px] sm:top-[60px] z-40 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div class="max-w-7xl mx-auto flex whitespace-nowrap px-1">
+        <button
+          onclick="switchTab('mcq')"
+          id="tab-mcq"
+          class="tab-btn active flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          اختياري (69)
+        </button>
+        <button
+          onclick="switchTab('essay')"
+          id="tab-essay"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          مقالي (19)
+        </button>
+        <button
+          onclick="switchTab('laws')"
+          id="tab-laws"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          📚 القوانين
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+      <section id="content-mcq" class="tab-content block">
+        <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
+      </section>
+
+      <section id="content-tf" class="tab-content hidden">
+        <div
+          id="tf-container"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+        ></div>
+      </section>
+
+      <section id="content-essay" class="tab-content hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+            أسئلة المقالي من بنك الأسئلة، والإجابة والشرح تحت كل سؤال في مكانه.
+          </p>
+          <button
+            onclick="revealAllEssays()"
+            id="essay-reveal-all"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition"
+          >
+            إظهار كل الإجابات
+          </button>
+        </div>
+        <div id="essay-container" class="space-y-6"></div>
+      </section>
+
+
+      <section id="content-review" class="tab-content hidden">
+      </section>
+      <section id="content-laws" class="tab-content hidden">
+        <div class="mb-10 text-center animate-fadeIn">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-900 dark:text-blue-300 mb-3">ملخص القوانين والقواعد</h2>
+          <p class="text-slate-600 dark:text-slate-400 font-medium text-sm sm:text-base">القواعد اللي الحل في بنك الأسئلة نفسه مبني عليها</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>💰</span> إيرادات الثروة العقارية</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>الطابق الذي يسكنه الممول وأسرته لا يخضع للضريبة.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>جملة إيراد التأجير = (عدد الوحدات المؤجرة × الإيجار الشهري × 12) + (عدد الوحدات المفروشة × الإيجار الشهري × 12).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>يخصم مقابل المصروفات = 50% من جملة إيراد التأجير.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>يخصم نصيب الجزء المؤجر من الضريبة العقارية = (الوحدات المؤجرة ÷ إجمالي وحدات المبنى) × الضريبة العقارية.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>ضريبة التصرفات العقارية = مبلغ البيع بالكامل × 2.5% (ثمن الشراء لا يخصم).</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>🩺</span> إيرادات المهن الحرة</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>مع دفاتر منتظمة: صافي الإيراد = إجمالي المتحصلات − المدفوعات الفعلية.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>بدون دفاتر منتظمة: لا تعترف بالمصروفات الفعلية وتستبدل بـ10% من إجمالي المتحصلات.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التبرع لجهة حكومية (جامعة) يخصم بالكامل.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التبرع لجمعية خيرية مشهرة يخصم في حدود 10% من صافي الإيراد، ويخصم الأقل بين المدفوع والحد.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التبرع لبناء مسجد لا يخصم مطلقاً.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>السيارة المستخدمة للعمل والأغراض الشخصية: يخصم 2/3 المصروفات.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>المصروفات بلا مستندات (عرفية) تعتمد في حدود 7% من المصروفات الإدارية والعمومية المؤيدة بمستندات.</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>🏗️</span> النشاط التجاري والصناعي: تشييد وشراء العقارات بقصد البيع</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>1- إجمالي التكاليف = ثمن شراء الأرض + تكاليف البناء + التشطيب والمرافق.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>2- إجمالي المساحة = (عدد الطوابق × مساحة الشقة الكبرى) + (عدد الطوابق × مساحة الشقة الصغرى).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>3- تكلفة المتر المربع = إجمالي التكاليف ÷ إجمالي المساحة.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>4- تكلفة الوحدة = مساحة الوحدة × تكلفة المتر.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>5- وعاء الضريبة = إيرادات المبيعات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>📐</span> تقسيم الأراضي</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>1- إجمالي تكاليف الأرض = ثمن الأرض + التمهيد والتسوية + المرافق + العمولة ورسوم التسجيل والأتعاب.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>2- المساحة الصالحة للبيع = المساحة الكلية − المساحة المستبعدة للطرق (أو = المساحة الكلية × متمم النسبة المستبعدة).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>3- تكلفة المتر = إجمالي تكاليف الأرض ÷ المساحة الصالحة للبيع.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>4- مساحة القطعة الواحدة = المساحة الصالحة للبيع ÷ عدد القطع.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>5- إيرادات المبيعات = عدد القطع المباعة × مساحة القطعة × سعر بيع المتر، وتكلفة المبيعات بنفس الطريقة بتكلفة المتر.</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>🌉</span> المقاولات (العقود طويلة الأجل)</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>الربح التقديري للعقد كله = القيمة التعاقدية − التكاليف المقدرة.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>نسبة الإنجاز = (التكاليف الفعلية حتى نهاية السنة ÷ التكاليف المقدرة للعقد) × 100.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>السنة الأخيرة: التكاليف الفعلية للعقد = تكاليف السنة الأولى + تكاليف السنة الأخيرة.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية للعقد كله.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الربح الخاضع في السنة الأخيرة = الربح الفعلي − ما سبق خضوعه (الربح التقديري للسنوات السابقة).</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>👔</span> ضريبة المرتبات والمزايا العينية</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>الإعفاء الشخصي السنوي للموظف = 20,000 ج، والضريبة سنوية الحساب وتخصم شهرياً.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>يخصم التأمين على حياة الموظف لصالحه ولصالح زوجته وأولاده القصر.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الميزة العينية للسيارة = 20% من مصروفات تشغيلها (إهلاك + وقود وزيوت + تأمين).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الميزة العينية للهاتف = 20% من فواتير التشغيل، وتقسم على 12 للشهري.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>ميزة الأسهم = عدد الأسهم × (القيمة السوقية وقت الحصول − القيمة المدفوعة).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>ميزة القرض = (قيمة القرض − ما حصل عليه العامل) × (7% − الفائدة المحملة).</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>مكافأة الانتداب: 10% ضريبة.</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>📊</span> نسب الإهلاك الضريبي</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>المباني: 5%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الأصول المعنوية غير الملموسة: 10%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>أجهزة الحاسب الآلي وبرامجه: 50%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الآلات والمعدات: 25%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>الأثاث: 25%.</span></li></ul></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-400 flex items-center gap-2"><span>🧾</span> شرائح ضريبة دخل الأشخاص الطبيعيين</h3></div><ul class="p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"><li class="flex gap-2"><span class="text-blue-500">•</span><span>أول 40,000 ج: معفاة.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التالي 15,000 ج: 10%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التالي 15,000 ج: 15%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التالي 130,000 ج: 20%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>التالي 200,000 ج: 22.5%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>ما زاد على ذلك: 25%.</span></li><li class="flex gap-2"><span class="text-blue-500">•</span><span>خسارة النشاط التجاري لا تخصم من المرتبات، وترحل للعام القادم.</span></li></ul></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scripts & Data -->
+    <script>
+      // Dark Mode Logic
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      function initTheme() {
+        const stored = localStorage.getItem("theme");
+        if (
+          stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          htmlEl.classList.add("dark");
+          toggleBtn.innerText = "☀️";
+        } else {
+          htmlEl.classList.remove("dark");
+          toggleBtn.innerText = "🌙";
+        }
+      }
+      initTheme();
+
+      function toggleDarkMode() {
+        if (htmlEl.classList.contains("dark")) {
+          htmlEl.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+          toggleBtn.innerText = "🌙";
+        } else {
+          htmlEl.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+          toggleBtn.innerText = "☀️";
+        }
+      }
+
+      // Data
+      const mcqData = [
+ {
+  "q": "ممول يمتلك مبني مكون من 7 طوابق يسكن هو وأسرته في الطابق الأول ويؤجر 4 طوابق إيجاراً جديداً منذ أول العام بإيجار شهري 5000 جنيه، كما يؤجر طابقين مفروشاً منذ أول العام بإيجار شهري 20000 جنيه والضريبة العقارية على المبني بالكامل 9000 جنيه؛ في ضوء ذلك فإن صافي إيراد الثروة العقارية الخاضع للضريبة:",
+  "o": [
+   "354 ألف جنيه",
+   "300 ألف جنيه",
+   "290 ألف جنيه",
+   "720 ألف جنيه"
+  ],
+  "a": 0,
+  "hint": "الطابق اللي ساكن فيه الممول وأسرته مش داخل الحساب؛ اجمع إيجار الوحدات المؤجرة بس، وبعدين اخصم نسبة المصروفات ونصيب الجزء المؤجر من الضريبة العقارية.",
+  "h": "الطابق اللي ساكن فيه الممول وأسرته مش داخل الحساب؛ اجمع إيجار الوحدات المؤجرة بس، وبعدين اخصم نسبة المصروفات ونصيب الجزء المؤجر من الضريبة العقارية. الناتج الصحيح: 354 ألف جنيه.",
+  "lec": "إيرادات الثروة العقارية: لا يخضع إلا الإيجار الجديد والمفروش، ويخصم 50% مقابل المصروفات ونصيب الجزء المؤجر من الضريبة العقارية. وضريبة التصرفات العقارية = مبلغ البيع بالكامل × 2.5%.",
+  "sec": "إيرادات الثروة العقارية"
+ },
+ {
+  "q": "ممول باع شقة مملوكة له بمبلغ 3 مليون جنيه، كانت مشتراه بمبلغ 2 مليون جنيه، في ضوء ذلك فإن ضريبة التصرفات العقارية على الشقة المباعة:",
+  "o": [
+   "75 ألف جنيه",
+   "100 ألف جنيه",
+   "50 ألف جنيه",
+   "300 ألف جنيه"
+  ],
+  "a": 0,
+  "hint": "ضريبة التصرفات العقارية بتتحسب على مبلغ البيع بالكامل، مش على الفرق بين البيع والشراء.",
+  "h": "ضريبة التصرفات العقارية بتتحسب على مبلغ البيع بالكامل، مش على الفرق بين البيع والشراء. الناتج الصحيح: 75 ألف جنيه.",
+  "lec": "إيرادات الثروة العقارية: لا يخضع إلا الإيجار الجديد والمفروش، ويخصم 50% مقابل المصروفات ونصيب الجزء المؤجر من الضريبة العقارية. وضريبة التصرفات العقارية = مبلغ البيع بالكامل × 2.5%.",
+  "sec": "إيرادات الثروة العقارية"
+ },
+ {
+  "q": "طبيب مقيم في مصر يمتلك عيادة في العبور، ويمسك دفاتر وحسابات منتظمة، وبلغت إجمالي متحصلات العيادة خلال عام 2025 مبلغ 900 ألف جنيه، كما بلغت إجمالي المدفوعات 700 ألف جنيه، وبلغت أجمالي التبرعات خلال العام 50 ألف جنيه. صافي إيراد المهن الحرة خلال عام 2025:",
+  "o": [
+   "200 ألف جنيه",
+   "150 ألف جنيه",
+   "270 ألف جنيه",
+   "230 ألف جنيه"
+  ],
+  "a": 0,
+  "hint": "مع دفاتر منتظمة: اطرح المدفوعات من المتحصلات، وبعدين عالج التبرعات (اللي قابل للخصم بس).",
+  "h": "مع دفاتر منتظمة: اطرح المدفوعات من المتحصلات، وبعدين عالج التبرعات (اللي قابل للخصم بس). الناتج الصحيح: 200 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: التبرع لجامعة القاهرة:",
+  "o": [
+   "10000 ج غير قابل للخصم",
+   "20000 ج قابل للخصم",
+   "10000 ج قابل للخصم",
+   "5000 ج قابل للخصم"
+  ],
+  "a": 2,
+  "hint": "تبرع لجامعة القاهرة: الجامعات المصرية ليها حد مخصوص من صافي الإيراد — احسب الحد ده وقارنه بـ 10000.",
+  "h": "تبرع لجامعة القاهرة: الجامعات المصرية ليها حد مخصوص من صافي الإيراد — احسب الحد ده وقارنه بـ 10000. الناتج الصحيح: 10000 ج قابل للخصم.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: التبرع لجميعة الوفاء والأمل المصرية المشهرة قانوناً:",
+  "o": [
+   "35000 ج قابل للخصم",
+   "20000 ج قابل للخصم",
+   "35000 ج غير قابل للخصم",
+   "5000 ج قابل للخصم"
+  ],
+  "a": 1,
+  "hint": "الجمعيات المشهرة قانوناً: ليه حد أعلى من صافي الإيراد — قارن 35000 بالحد.",
+  "h": "الجمعيات المشهرة قانوناً: ليه حد أعلى من صافي الإيراد — قارن 35000 بالحد. الناتج الصحيح: 20000 ج قابل للخصم.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: التبرع لبناء مسجد بالحي:",
+  "o": [
+   "10000 ج قابل للخصم",
+   "20000 ج قابل للخصم",
+   "5000 ج غير قابل للخصم",
+   "5000 ج قابل للخصم"
+  ],
+  "a": 2,
+  "hint": "التبرع لبناء مسجد بالحي مش من الجهات اللي القانون بيسمح بخصم التبرع لها.",
+  "h": "التبرع لبناء مسجد بالحي مش من الجهات اللي القانون بيسمح بخصم التبرع لها. الناتج الصحيح: 5000 ج غير قابل للخصم.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "بفرض أن الممول لا يمسك دفاتر وحسابات منتظمة فإن صافي إيراد المهن الحرة خلال عام 2025:",
+  "o": [
+   "810 ألف جنيه",
+   "200 ألف جنيه",
+   "150 ألف جنيه",
+   "140 ألف جنيه"
+  ],
+  "a": 0,
+  "hint": "من غير دفاتر: الإيراد بيتحدد على أساس تقديري، مش بطرح المصروفات الفعلية.",
+  "h": "من غير دفاتر: الإيراد بيتحدد على أساس تقديري، مش بطرح المصروفات الفعلية. الناتج الصحيح: 810 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "بفرض أن الممول لا يمسك دفاتر وحسابات منتظمة فإن التبرعات القابلة للخصم عن عام 2025:",
+  "o": [
+   "50000 جنيه",
+   "35000 جنيه",
+   "45000 جنيه",
+   "10000 جنيه"
+  ],
+  "a": 2,
+  "hint": "التبرعات القابلة للخصم في حالة عدم وجود دفاتر بتتحسب بنسبة من الإيراد التقديري — مش 50000 كاملة.",
+  "h": "التبرعات القابلة للخصم في حالة عدم وجود دفاتر بتتحسب بنسبة من الإيراد التقديري — مش 50000 كاملة. الناتج الصحيح: 45000 جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً للاستشارات الهندسية، يمتلك سيارة يستخدمها في أغراض العمل وأغراضه الشخصية، وقد بلغت مصروفات السيارة خلال عام 2025 مبلغ 60 ألف جنيه، بناءً على ذلك فإن مصروفات السيارة المعتمدة ضريبياً:",
+  "o": [
+   "60 ألف جنيه",
+   "30 ألف جنيه",
+   "15 ألف جنيه",
+   "40 ألف جنيه"
+  ],
+  "a": 3,
+  "hint": "من غير دفاتر: الإيراد بيتحدد على أساس تقديري، مش بطرح المصروفات الفعلية.",
+  "h": "من غير دفاتر: الإيراد بيتحدد على أساس تقديري، مش بطرح المصروفات الفعلية. الناتج الصحيح: 40 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً للاستشارات الهندسية، يمتلك الأصول الآتية والتي يستخدمها لممارسة المهنة: 400 ألف جنيه مباني، 300 ألف جنيه أصول معنوية (غير ملموسة) مشتراة، 100 ألف جنيه أجهزة حاسب آلي وبرامجه، 600 ألف جنيه آلات ومعدات هندسية، 140 ألف جنيه أثاث. إهلاك المباني المعتمد ضريبياً:",
+  "o": [
+   "20 ألف جنيه",
+   "40 ألف جنيه",
+   "100 ألف جنيه",
+   "200 ألف جنيه"
+  ],
+  "a": 0,
+  "hint": "التبرعات القابلة للخصم في حالة عدم وجود دفاتر بتتحسب بنسبة من الإيراد التقديري — مش 50000 كاملة.",
+  "h": "التبرعات القابلة للخصم في حالة عدم وجود دفاتر بتتحسب بنسبة من الإيراد التقديري — مش 50000 كاملة. الناتج الصحيح: 20 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: إهلاك الأصول المعنوية غير الملموسة المعتمد ضريبياً:",
+  "o": [
+   "75 ألف جنيه",
+   "20 ألف جنيه",
+   "37.5 ألف جنيه",
+   "30 ألف جنيه"
+  ],
+  "a": 3,
+  "hint": "الأصول المعنوية غير الملموسة ليها نسبة إهلاك خاصة بيها (300 ألف).",
+  "h": "الأصول المعنوية غير الملموسة ليها نسبة إهلاك خاصة بيها (300 ألف). الناتج الصحيح: 30 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: إهلاك أجهزة الحاسب الآلي وبرامجه المعتمد ضريبياً:",
+  "o": [
+   "10 آلاف جنيه",
+   "50 ألف جنيه",
+   "25 ألف جنيه",
+   "5 آلاف جنيه"
+  ],
+  "a": 1,
+  "hint": "أجهزة الحاسب وبرامجه ليها نسبة إهلاك أعلى من باقي الأصول (100 ألف).",
+  "h": "أجهزة الحاسب وبرامجه ليها نسبة إهلاك أعلى من باقي الأصول (100 ألف). الناتج الصحيح: 50 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: إهلاك الآلات والمعدات الهندسية المعتمد ضريبياً:",
+  "o": [
+   "60 ألف جنيه",
+   "300 ألف جنيه",
+   "150 ألف جنيه",
+   "30 ألف جنيه"
+  ],
+  "a": 2,
+  "hint": "الآلات والمعدات الهندسية: النسبة المقررة × 600 ألف.",
+  "h": "الآلات والمعدات الهندسية: النسبة المقررة × 600 ألف. الناتج الصحيح: 150 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "في ضوء المثال السابق: إهلاك الأثاث المعتمد ضريبياً:",
+  "o": [
+   "14 ألف جنيه",
+   "70 ألف جنيه",
+   "7 آلاف جنيه",
+   "35 ألف جنيه"
+  ],
+  "a": 3,
+  "hint": "الأثاث نسبة إهلاكه 25% × 140 ألف.",
+  "h": "الأثاث نسبة إهلاكه 25% × 140 ألف. الناتج الصحيح: 35 ألف جنيه.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً لمزاولة مهنة المحاماة، وقد بلغت إيرادات المكتب عن عام 2025 مبلغ 400 ألف جنيه، كما بلغت مصروفات المكتب من واقع دفاتر ثبت عدم انتظامها 150 ألف جنيه، منها 50 ألف جنيه عبارة عن تبرع لجمعية خيرية مصرية مشهرة قانوناً، بناءً على ذلك يكون صافي إيراد المكتب الخاضع للضريبة على إيرادات المهن الحرة هو:",
+  "o": [
+   "270 ألف ج",
+   "250 ألف ج",
+   "324 ألف ج",
+   "360 ألف ج"
+  ],
+  "a": 2,
+  "hint": "دفاتر غير منتظمة + تبرع جوه المصروفات: استبعد التبرع الأول، وبعدين طبّق نسبة المصروفات المقررة.",
+  "h": "دفاتر غير منتظمة + تبرع جوه المصروفات: استبعد التبرع الأول، وبعدين طبّق نسبة المصروفات المقررة. الناتج الصحيح: 324 ألف ج.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً لمزاولة مهنة المحاسبة، وقد بلغت مصروفات المكتب التي جرى العرف على عدم وجود مستندات لها (مصروفات انتقال داخلي/ بوفيه/ نظافة/ اكراميات) مبلغ 20 ألف جنيه، علماً بأن المصروفات الإدارية والعمومية المؤيدة بمستندات 120 ألف جنيه، بناءً على ذلك تكون المصروفات غير المؤيدة بمستندات المعتمدة ضريبياً:",
+  "o": [
+   "84000 ج",
+   "200000 ج",
+   "120000 ج",
+   "9000 ج"
+  ],
+  "a": 0,
+  "hint": "مصروفات العرف: النسبة المقررة بتتطبق على الإيراد، مش المصروفات الفعلية.",
+  "h": "مصروفات العرف: النسبة المقررة بتتطبق على الإيراد، مش المصروفات الفعلية. الناتج الصحيح: 84000 ج.",
+  "lec": "إيرادات المهن الحرة: مع الدفاتر تُطرح المصروفات الفعلية، وبدون دفاتر تُستبدل بـ10% من إجمالي المتحصلات. التبرع للجهات الحكومية يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. السيارة المستخدمة للعمل والشخصي يخصم 2/3 مصروفاتها.",
+  "sec": "إيرادات المهن الحرة"
+ },
+ {
+  "q": "من شروط تصنيف الإيراد ضمن النشاط التجاري والصناعي:",
+  "o": [
+   "مزاولة الممول النشاط بصورة مستقلة وحسابه الخاص",
+   "توافر قصد الكسب أو تحقيق الربح",
+   "الاعتياد والاحتراف في مزاولة النشاط",
+   "كل ما سبق"
+  ],
+  "a": 3,
+  "hint": "راجع شروط النشاط التجاري والصناعي: الاستقلال، الدورية، البيع بقصد الربح، وممارسة النشاط في مصر.",
+  "h": "راجع شروط النشاط التجاري والصناعي: الاستقلال، الدورية، البيع بقصد الربح، وممارسة النشاط في مصر. الناتج الصحيح: كل ما سبق.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — إجمالي التكاليف:",
+  "o": [
+   "3000000 ج",
+   "2750000 ج",
+   "2700000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة.",
+  "h": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة. الناتج الصحيح: 2700000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — إجمالي المساحة الصالحة للبيع:",
+  "o": [
+   "3000 متر مربع",
+   "3500 متر مربع",
+   "4000 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المخصصة للطرق والخدمات.",
+  "h": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المخصصة للطرق والخدمات. الناتج الصحيح: 3000 متر مربع.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — تكلفة المتر الواحد:",
+  "o": [
+   "1000 ج",
+   "900 ج",
+   "1500 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع.",
+  "h": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع. الناتج الصحيح: 900 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — إجمالي إيرادات المبيعات:",
+  "o": [
+   "3000000 ج",
+   "2800000 ج",
+   "2650000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة.",
+  "h": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة. الناتج الصحيح: 2650000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — تكلفة الوحدات المباعة:",
+  "o": [
+   "1900000 ج",
+   "1800000 ج",
+   "1850000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة).",
+  "h": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة). الناتج الصحيح: 1800000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — مجمل الربح:",
+  "o": [
+   "850000 ج",
+   "900000 ج",
+   "750000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية.",
+  "h": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية. الناتج الصحيح: 850000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (1): الممول محمود المصري عن عام 2023، يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 متر بسعر شراء 1000 جنيه للمتر وقام ببناء عمارة سكنية عليها مكونة من 10 طوابق بكل طابق شقتان الكبرى 200 متر والصغرى 100 متر، وأنفق على البناء 1600000 جنيه وعلى التشطيب والمرافق 700000 جنيه. باع في نهاية العام 7 شقق كبرى (200 متر) بمبلغ 250000 ج للشقة و6 شقق صغرى (100 متر) بمبلغ 150000 ج للمتر المربع، وأنفق على الدعاية والإعلان مبلغ 50000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة (وعاء الضريبة). — صافي الربح (وعاء الضريبة):",
+  "o": [
+   "800000 ج",
+   "850000 ج",
+   "700000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية.",
+  "h": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية. الناتج الصحيح: 800000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — إجمالي التكاليف:",
+  "o": [
+   "2.1 مليون جنيه",
+   "2 مليون جنيه",
+   "2.5 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة.",
+  "h": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة. الناتج الصحيح: 2 مليون جنيه.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — إجمالي المساحة الصالحة للبيع:",
+  "o": [
+   "3000 متر مربع",
+   "4000 متر مربع",
+   "5000 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المخصصة للطرق والخدمات.",
+  "h": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المخصصة للطرق والخدمات. الناتج الصحيح: 5000 متر مربع.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — تكلفة المتر المربع الواحد:",
+  "o": [
+   "400 ج",
+   "500 ج",
+   "600 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع.",
+  "h": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع. الناتج الصحيح: 400 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — إجمالي إيرادات المبيعات:",
+  "o": [
+   "2000000 ج",
+   "1800000 ج",
+   "1900000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة.",
+  "h": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة. الناتج الصحيح: 1800000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — تكلفة الوحدات المباعة:",
+  "o": [
+   "900000 ج",
+   "800000 ج",
+   "840000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة).",
+  "h": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة). الناتج الصحيح: 840000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — مجمل الربح:",
+  "o": [
+   "13600000 ج",
+   "12600000 ج",
+   "1300000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية.",
+  "h": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية. الناتج الصحيح: 12600000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — إجمالي التكاليف التسويقية والإدارية والتمويلية:",
+  "o": [
+   "120000 ج",
+   "100000 ج",
+   "70000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة.",
+  "h": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة. الناتج الصحيح: 100000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "حالة عملية (2): ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، قام بشراء قطعة أرض مساحتها 700م2 بسعر المتر 1000 ج، وقام ببناء عمارة عليها مكونة من 10 طوابق بكل طابق شقتين، مساحة الشقة الأولى 300م2، ومساحة الشقة الثانية 200م2، وبلغت تكلفة البناء 1300000 ج، وقام بإنفاق مصاريف دعاية وإعلان 30000 ج، ومصاريف إدارية وتمويلية 70000 ج. فإذا علمت أن: الممول قام خلال عام 2023 ببيع 5 وحدات من النوع الأول بسعر 300000 ج للوحدة، وبيع 3 وحدات من النوع الثاني بسعر 200000 ج للوحدة. — صافي الربح (وعاء الضريبة):",
+  "o": [
+   "12600000 ج",
+   "1200000 ج",
+   "11600000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية.",
+  "h": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية. الناتج الصحيح: 11600000 ج.",
+  "lec": "النشاط التجاري والصناعي (تشييد وشراء العقارات بقصد البيع): تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية.",
+  "sec": "التشاط التجاري والصناعي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — إجمالي تكاليف الأرض:",
+  "o": [
+   "1500000 ج",
+   "1510000 ج",
+   "1400000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "اجمع ثمن شراء الأرض + تكاليف التطوير والتسوية، وبعد كده اقسم على المساحة الصالحة للبيع.",
+  "h": "اجمع ثمن شراء الأرض + تكاليف التطوير والتسوية، وبعد كده اقسم على المساحة الصالحة للبيع. الناتج الصحيح: 1500000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — مساحة الأرض الصالحة للبيع:",
+  "o": [
+   "2000 متر مربع",
+   "1500 متر مربع",
+   "1750 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المتروكة للطرق والخدمات.",
+  "h": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المتروكة للطرق والخدمات. الناتج الصحيح: 1500 متر مربع.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — تكلفة المتر المربع الواحد:",
+  "o": [
+   "1500 ج",
+   "1200 ج",
+   "1000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع.",
+  "h": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع. الناتج الصحيح: 1000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — مساحة القطعة الواحدة:",
+  "o": [
+   "200 متر مربع",
+   "150 متر مربع",
+   "175 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "المساحة الصالحة للبيع ÷ عدد القطع = مساحة القطعة الواحدة.",
+  "h": "المساحة الصالحة للبيع ÷ عدد القطع = مساحة القطعة الواحدة. الناتج الصحيح: 150 متر مربع.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — إجمالي إيرادات المبيعات:",
+  "o": [
+   "1200000 ج",
+   "1250000 ج",
+   "12600000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة.",
+  "h": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة. الناتج الصحيح: 12600000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — تكلفة الوحدات المباعة:",
+  "o": [
+   "1000000 ج",
+   "1050000 ج",
+   "1100000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة).",
+  "h": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة). الناتج الصحيح: 1050000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — مجمل الربح:",
+  "o": [
+   "210000 ج",
+   "200000 ج",
+   "215000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية.",
+  "h": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية. الناتج الصحيح: 210000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (1): مقاول اشترى قطعة أرض مساحتها 2000م2 بسعر شراء 500 ج للمتر المربع وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية وأنفق على عمليات التمهيد والتسوية 300000 ج وعلى المرافق 200000 ج. فإذا علمت أن الممول باع أثناء العام 7 قطع بسعر 1200 ج للمتر وأنفق مبلغ 10000 للدعاية والإعلان. — صافي الربح (وعاء الضريبة):",
+  "o": [
+   "205000 ج",
+   "190000 ج",
+   "200000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية.",
+  "h": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية. الناتج الصحيح: 200000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (2): اشترى أحد الممولين قطعة أرض مساحتها 2500م2 بسعر إجمالي 5 مليون ج في 1/1/2022، وبلغت العمولة والسمسرة عليها 2% من ثمن الشراء ورسوم التسجيل 250000 ج وأتعاب المحاماة 50000 ج، وبعد إتمام إجراءات التسجيل قام الممول بتقسيم الأرض إلى خمس قطع متساوية بعد استبعاد 20% من مساحتها للطرق والشوارع. وقد تكلف مبلغ مليون ج في سبيل تمهيد وتسوية ورصف الطرق الداخلية، كما بلغت مصروفات توصيل الكهرباء وادخال المياه والصرف الصحي إلى الأرض 600000 ج، وقد قام الممول ببيع 4 قطع في عام 2023 بسعر 5000 ج للمتر المربع بعد أن قام بإنفاق مصروفات دعاية وإعلان بمبلغ 40000 ج وفوائد قروض تمويلية 20000 ج. — إجمالي تكاليف الأرض:",
+  "o": [
+   "7 مليون جنيه",
+   "5 مليون جنيه",
+   "6 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "اجمع ثمن شراء الأرض + تكاليف التطوير والتسوية، وبعد كده اقسم على المساحة الصالحة للبيع.",
+  "h": "اجمع ثمن شراء الأرض + تكاليف التطوير والتسوية، وبعد كده اقسم على المساحة الصالحة للبيع. الناتج الصحيح: 7 مليون جنيه.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (2): اشترى أحد الممولين قطعة أرض مساحتها 2500م2 بسعر إجمالي 5 مليون ج في 1/1/2022، وبلغت العمولة والسمسرة عليها 2% من ثمن الشراء ورسوم التسجيل 250000 ج وأتعاب المحاماة 50000 ج، وبعد إتمام إجراءات التسجيل قام الممول بتقسيم الأرض إلى خمس قطع متساوية بعد استبعاد 20% من مساحتها للطرق والشوارع. وقد تكلف مبلغ مليون ج في سبيل تمهيد وتسوية ورصف الطرق الداخلية، كما بلغت مصروفات توصيل الكهرباء وادخال المياه والصرف الصحي إلى الأرض 600000 ج، وقد قام الممول ببيع 4 قطع في عام 2023 بسعر 5000 ج للمتر المربع بعد أن قام بإنفاق مصروفات دعاية وإعلان بمبلغ 40000 ج وفوائد قروض تمويلية 20000 ج. — مساحة الأرض الصالحة للبيع:",
+  "o": [
+   "2500 متر مربع",
+   "2000 متر مربع",
+   "1500 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المتروكة للطرق والخدمات.",
+  "h": "المساحة الصالحة للبيع = المساحة الإجمالية − المساحة المتروكة للطرق والخدمات. الناتج الصحيح: 2000 متر مربع.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — حالة عملية (2): اشترى أحد الممولين قطعة أرض مساحتها 2500م2 بسعر إجمالي 5 مليون ج في 1/1/2022، وبلغت العمولة والسمسرة عليها 2% من ثمن الشراء ورسوم التسجيل 250000 ج وأتعاب المحاماة 50000 ج، وبعد إتمام إجراءات التسجيل قام الممول بتقسيم الأرض إلى خمس قطع متساوية بعد استبعاد 20% من مساحتها للطرق والشوارع. وقد تكلف مبلغ مليون ج في سبيل تمهيد وتسوية ورصف الطرق الداخلية، كما بلغت مصروفات توصيل الكهرباء وادخال المياه والصرف الصحي إلى الأرض 600000 ج، وقد قام الممول ببيع 4 قطع في عام 2023 بسعر 5000 ج للمتر المربع بعد أن قام بإنفاق مصروفات دعاية وإعلان بمبلغ 40000 ج وفوائد قروض تمويلية 20000 ج. — تكلفة المتر المربع الواحد:",
+  "o": [
+   "1500 ج",
+   "2500 ج",
+   "3500 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع.",
+  "h": "تكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع. الناتج الصحيح: 3500 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — مساحة القطعة الواحدة:",
+  "o": [
+   "400 متر مربع",
+   "500 متر مربع",
+   "350 متر مربع",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "المساحة الصالحة للبيع ÷ عدد القطع = مساحة القطعة الواحدة.",
+  "h": "المساحة الصالحة للبيع ÷ عدد القطع = مساحة القطعة الواحدة. الناتج الصحيح: 400 متر مربع.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — إجمالي إيرادات المبيعات:",
+  "o": [
+   "8 مليون جنيه",
+   "9 مليون جنيه",
+   "10 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة.",
+  "h": "إيرادات المبيعات = عدد الوحدات/القطع المباعة × سعر الوحدة. الناتج الصحيح: 8 مليون جنيه.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — تكلفة الوحدات المباعة:",
+  "o": [
+   "7000000 ج",
+   "4500000 ج",
+   "5600000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة).",
+  "h": "تكلفة الوحدات المباعة = عدد الوحدات المباعة × (تكلفة المتر × مساحة الوحدة). الناتج الصحيح: 5600000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — مجمل الربح:",
+  "o": [
+   "2100000 ج",
+   "2400000 ج",
+   "2150000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية.",
+  "h": "مجمل الربح = إيرادات المبيعات − تكلفة الوحدات المباعة، من غير المصاريف الإدارية والتسويقية. الناتج الصحيح: 2400000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — إجمالي التكاليف التسويقية والإدارية والتمويلية:",
+  "o": [
+   "40000 ج",
+   "600000 ج",
+   "200000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة.",
+  "h": "اجمع كل عناصر التكلفة (ثمن الأرض + تكاليف التطوير) قبل أي قسمة. الناتج الصحيح: 600000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "تقسيم الأراضي — صافي الربح (وعاء الضريبة):",
+  "o": [
+   "1700000 ج",
+   "1900000 ج",
+   "1800000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية.",
+  "h": "صافي الربح (وعاء الضريبة) = مجمل الربح − المصاريف التسويقية والإدارية والتمويلية. الناتج الصحيح: 1800000 ج.",
+  "lec": "تقسيم الأراضي: إجمالي التكاليف = ثمن الأرض + التمهيد والتسوية + المرافق، والمساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة للطرق، وتكلفة المتر = التكاليف ÷ المساحة الصالحة للبيع، ومساحة القطعة = المساحة الصالحة ÷ عدد القطع.",
+  "sec": "تقسيم الأراضي"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — الربح التقديري للعقد كله:",
+  "o": [
+   "8 مليون جنيه",
+   "10 مليون جنيه",
+   "9 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "الربح التقديري = القيمة التعاقدية − التكاليف المقدرة للعقد كله.",
+  "h": "الربح التقديري = القيمة التعاقدية − التكاليف المقدرة للعقد كله. الناتج الصحيح: 10 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — نسبة الإنجاز خلال عام 2022:",
+  "o": [
+   "60%",
+   "70%",
+   "80%",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "نسبة الإنجاز = التكاليف الفعلية المنفذة حتى نهاية السنة ÷ إجمالي التكاليف المقدرة للعقد.",
+  "h": "نسبة الإنجاز = التكاليف الفعلية المنفذة حتى نهاية السنة ÷ إجمالي التكاليف المقدرة للعقد. الناتج الصحيح: 60%.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — الربح التقديري الخاضع للضريبة عام 2022:",
+  "o": [
+   "8 مليون جنيه",
+   "7 مليون جنيه",
+   "6 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "الربح الخاضع في السنة = الربح التقديري للعقد كله × نسبة الإنجاز.",
+  "h": "الربح الخاضع في السنة = الربح التقديري للعقد كله × نسبة الإنجاز. الناتج الصحيح: 6 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — التكاليف الفعلية للعقد كله في نهاية عام 2023:",
+  "o": [
+   "42 مليون جنيه",
+   "40 مليون جنيه",
+   "38 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "اجمع التكاليف الفعلية للسنة الأولى + التكاليف الفعلية للسنة الأخيرة.",
+  "h": "اجمع التكاليف الفعلية للسنة الأولى + التكاليف الفعلية للسنة الأخيرة. الناتج الصحيح: 42 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — الربح الفعلي للعقد كله في نهاية عام 2023:",
+  "o": [
+   "10 مليون جنيه",
+   "8 مليون جنيه",
+   "12 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية للعقد كله.",
+  "h": "الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية للعقد كله. الناتج الصحيح: 8 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (1): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون ويستغرق الإنشاء سنتين 2022، 2023. وقد تم الانتهاء من الأعمال الخرسانية للكوبري في نهاية عام 2022 بتكاليف فعلية من واقع المستخلصات قدرها 24 مليون ج، كما تم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 18 مليون ج. — الربح الخاضع للضريبة عام 2023:",
+  "o": [
+   "4 مليون جنيه",
+   "6 مليون جنيه",
+   "2 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "السنة الأخيرة: الربح الخاضع = الربح الفعلي للعقد كله − الربح اللي اتحسب ضريبياً في السنة اللي فاتت.",
+  "h": "السنة الأخيرة: الربح الخاضع = الربح الفعلي للعقد كله − الربح اللي اتحسب ضريبياً في السنة اللي فاتت. الناتج الصحيح: 2 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — الربح التقديري للعقد كله:",
+  "o": [
+   "5 مليون جنيه",
+   "10 مليون جنيه",
+   "20 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "الربح التقديري = القيمة التعاقدية − التكاليف المقدرة للعقد كله.",
+  "h": "الربح التقديري = القيمة التعاقدية − التكاليف المقدرة للعقد كله. الناتج الصحيح: 20 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — نسبة الإنجاز خلال عام 2022:",
+  "o": [
+   "65%",
+   "75%",
+   "60%",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "نسبة الإنجاز = التكاليف الفعلية المنفذة حتى نهاية السنة ÷ إجمالي التكاليف المقدرة للعقد.",
+  "h": "نسبة الإنجاز = التكاليف الفعلية المنفذة حتى نهاية السنة ÷ إجمالي التكاليف المقدرة للعقد. الناتج الصحيح: 75%.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — الربح التقديري الخاضع للضريبة عام 2022:",
+  "o": [
+   "4 مليون جنيه",
+   "8 مليون جنيه",
+   "15 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "الربح الخاضع في السنة = الربح التقديري للعقد كله × نسبة الإنجاز.",
+  "h": "الربح الخاضع في السنة = الربح التقديري للعقد كله × نسبة الإنجاز. الناتج الصحيح: 15 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — التكاليف الفعلية للعقد كله في نهاية عام 2023:",
+  "o": [
+   "90 مليون جنيه",
+   "100 مليون جنيه",
+   "80 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "اجمع التكاليف الفعلية للسنة الأولى + التكاليف الفعلية للسنة الأخيرة.",
+  "h": "اجمع التكاليف الفعلية للسنة الأولى + التكاليف الفعلية للسنة الأخيرة. الناتج الصحيح: 90 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — الربح الفعلي للعقد كله في نهاية عام 2023:",
+  "o": [
+   "10 مليون جنيه",
+   "8 مليون جنيه",
+   "12 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية للعقد كله.",
+  "h": "الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية للعقد كله. الناتج الصحيح: 10 مليون جنيه.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "المقاولات — حالة عملية (2): تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال هذه المقاولة خلال 24 شهر، وتقدر تكاليف هذه المقاولة بمبلغ 80 مليون ج، وفي نهاية عام 2022 تم تنفيذ الجزء الأول من المقاولة ويتضمن الأعمال الخرسانية وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، كما تم الانتهاء من المقاولة بالكامل في نهاية عام 2023 وبلغت التكاليف الفعلية خلال عام 2023 مبلغ 30 مليون جنيه. — الربح الخاضع للضريبة عام 2023:",
+  "o": [
+   "4 مليون جنيه",
+   "6 مليون جنيه",
+   "2 مليون جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 3,
+  "hint": "السنة الأخيرة: الربح الخاضع = الربح الفعلي للعقد كله − الربح اللي اتحسب ضريبياً في السنة اللي فاتت.",
+  "h": "السنة الأخيرة: الربح الخاضع = الربح الفعلي للعقد كله − الربح اللي اتحسب ضريبياً في السنة اللي فاتت. الناتج الصحيح: لا شيء مما سبق.",
+  "lec": "العقود طويلة الأجل (المقاولات): الربح التقديري = القيمة التعاقدية − التكاليف المقدرة، ونسبة الإنجاز = التكاليف الفعلية ÷ التكاليف المقدرة، والربح الخاضع في السنة = الربح التقديري × نسبة الإنجاز. وفي السنة الأخيرة: الربح الفعلي = القيمة التعاقدية − التكاليف الفعلية، ويُطرح منه ما سبق خضوعه.",
+  "sec": "المقاولات (العقود طويلة الأجل)"
+ },
+ {
+  "q": "أقساط التأمين التي يؤديها الموظف على حياته والتي تخصم تلقائياً من مرتبه كل شهر:",
+  "o": [
+   "ميزة عينية خاضعة للضريبة",
+   "لا توجد ميزة عينية خاضعة للضريبة",
+   "تخصم في حدود 10% من صافي الإيراد الشهري",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "قسط التأمين على حياة الموظف بيتخصم من المرتب، فمش بيعتبر ميزة عينية خاضعة للضريبة.",
+  "h": "قسط التأمين على حياة الموظف بيتخصم من المرتب، فمش بيعتبر ميزة عينية خاضعة للضريبة. الناتج الصحيح: لا توجد ميزة عينية خاضعة للضريبة.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "هناك اعفاء شخصي سنوي يمنح للموظفين عند حساب ضريبة المرتبات وهو:",
+  "o": [
+   "1250 ج",
+   "20000 ج",
+   "25000 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 1,
+  "hint": "فيه إعفاء شخصي سنوي ثابت لكل موظف عند حساب ضريبة المرتبات.",
+  "h": "فيه إعفاء شخصي سنوي ثابت لكل موظف عند حساب ضريبة المرتبات. الناتج الصحيح: 20000 ج.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "ضريبة المرتبات هي ضريبة سنوية الحساب ولكن تخصم كل:",
+  "o": [
+   "شهر",
+   "6 شهور",
+   "3 شهور",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "ضريبة المرتبات بتتحسب سنوياً لكن بتتخصم من المرتب على دفعات دورية.",
+  "h": "ضريبة المرتبات بتتحسب سنوياً لكن بتتخصم من المرتب على دفعات دورية. الناتج الصحيح: شهر.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "عند حساب ضريبة المرتبات فإن ما يسمح للموظف بخصمه هو التأمين الذي يعقده على حياته لصالحه وصالح:",
+  "o": [
+   "أولاده القصر فقط",
+   "والدته فقط",
+   "زوجته وأولاده القصر فقط",
+   "زوجته فقط"
+  ],
+  "a": 2,
+  "hint": "التأمين اللي بيتخصم هو اللي على حياة الموظف لصالحه ولصالح زوجته وأولاده القصر.",
+  "h": "التأمين اللي بيتخصم هو اللي على حياة الموظف لصالحه ولصالح زوجته وأولاده القصر. الناتج الصحيح: زوجته وأولاده القصر فقط.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "دكتور جامعي انتدب للعمل في أحد المعاهد الخاصة نظير مكافأة انتداب قدرها 4500 ج، بناءً على ذلك فإن الضريبة على مكافأة الانتداب:",
+  "o": [
+   "900 ج",
+   "500 ج",
+   "450 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 2,
+  "hint": "مكافأة الانتداب عليها نسبة ضريبة ثابتة، مش شرائح — 4500 × النسبة.",
+  "h": "مكافأة الانتداب عليها نسبة ضريبة ثابتة، مش شرائح — 4500 × النسبة. الناتج الصحيح: 450 ج.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "حصل موظف في شهر سبتمبر الماضي على منحة عيد الأضحى بمبلغ 750 جنيه، وكذلك على عمولة على مبيعات الشركة 1500 جنيه، فيكون المبلغ الخاضع للضريبة:",
+  "o": [
+   "2250 جنيه",
+   "1500 جنيه",
+   "750 جنيه",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "المنحة والعمولة الاتنين بيدخلوا في المبلغ الخاضع للضريبة في نفس الشهر.",
+  "h": "المنحة والعمولة الاتنين بيدخلوا في المبلغ الخاضع للضريبة في نفس الشهر. الناتج الصحيح: 2250 جنيه.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "إذا كان صافي الإيراد الشهري لأحد الموظفين 5000 جنيه، وتستقطع الشركة شهرياً من مرتبه: 450 جنيه اشتراك تأمين اجتماعي، 850 جنيه اشتراك في صندوق الرعاية الطبية للعاملين بالشركة. وقد أبرم الموظف في بداية العام وثيقة تأمين على حياته لصالحه زوجته ووالده مناصفة نظير قسط شهري 900 جنيه. فإن صافي الإيراد الشهري الخاضع للضريبة على المرتبات:",
+  "o": [
+   "3250 ج",
+   "2800 ج",
+   "3700 ج",
+   "لا شيء مما سبق"
+  ],
+  "a": 0,
+  "hint": "اخصم من صافي الإيراد: التأمين الاجتماعي + صندوق الرعاية + نصيب الموظف من قسط التأمين على حياته (القسط بينقسم على المستفيدين).",
+  "h": "اخصم من صافي الإيراد: التأمين الاجتماعي + صندوق الرعاية + نصيب الموظف من قسط التأمين على حياته (القسط بينقسم على المستفيدين). الناتج الصحيح: 3250 ج.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ },
+ {
+  "q": "إذا كانت الضريبة واجبة السداد لأحد الموظفين من واقع كشف التسوية عن عام 2025 مبلغ 73000 جنيه، وبلغت الضريبة المستقطعة من مرتبه خلال العام: 4000 جنيه شهرياً عن الستة أشهر الأولى من العام، 6000 شهرياً عن الستة أشهر الأخيرة من العام، 5000 ضريبة على المكافأة التشجيعية خلال شهر أكتوبر. بناءً على ذلك فإن الفروق الضريبية المستحقة للموظف أو عليه هي:",
+  "o": [
+   "8000 ج مستحقة على الممول",
+   "8000 ج مستحقة للممول",
+   "لا توجد فروق ضريبية",
+   "5000 مستحقة على الممول"
+  ],
+  "a": 0,
+  "hint": "اجمع الضريبة المستقطعة (6 شهور × كل مبلغ) + ضريبة المكافأة، وقارنها بالضريبة واجبة السداد.",
+  "h": "اجمع الضريبة المستقطعة (6 شهور × كل مبلغ) + ضريبة المكافأة، وقارنها بالضريبة واجبة السداد. الناتج الصحيح: 8000 ج مستحقة على الممول.",
+  "lec": "ضريبة المرتبات: الإعفاء الشخصي السنوي 20,000 ج، وتُحسب سنوياً وتُخصم شهرياً، ويُخصم التأمين على حياة الموظف لصالحه وزوجته وأولاده القصر، ومكافأة الانتداب عليها 10%.",
+  "sec": "الضريبة الشهرية ومكافأة الانتداب"
+ }
+];
+
+      const tfData = [];
+
+      const essayData = [
+ {
+  "q": "ممول يمتلك مبني مكون من 7 طوابق يسكن هو وأسرته في الطابق الأول ويؤجر 4 طوابق إيجاراً جديداً منذ أول العام بإيجار شهري 5000 جنيه، كما يؤجر طابقين مفروشاً منذ أول العام بإيجار شهري 20000 جنيه، والضريبة العقارية على المبني بالكامل 9000 جنيه. المطلوب: حساب صافي إيراد الثروة العقارية الخاضع للضريبة.",
+  "s": "لا يخضع للضريبة إلا الإيجار الجديد والمفروش، أما الطابق الذي يسكن فيه الممول فلا يخضع.<br>1- إيراد التأجير الجديد = 4 × 5000 × 12 = 240,000 ج<br>2- إيراد التأجير المفروش = 2 × 20000 × 12 = 480,000 ج<br>جملة إيراد التأجير = 720,000 ج<br>(-) مقابل المصروفات 50% = (360,000 ج)<br>(-) نصيب الجزء المؤجر من الضريبة العقارية = (2÷3) × 9000 = (6,000 ج)<br><b>= صافي الإيراد الخاضع للضريبة = 354,000 ج</b>",
+  "exp": "من إيرادات الثروة العقارية: الوحدة التي يشغلها الممول وأسرته لا تخضع، ويخصم من إيجار الوحدات المؤجرة 50% مقابل المصروفات، ثم نصيب الجزء المؤجر من الضريبة العقارية."
+ },
+ {
+  "q": "ممول باع شقة مملوكة له بمبلغ 3 مليون جنيه، كانت مشتراه بمبلغ 2 مليون جنيه. المطلوب: حساب ضريبة التصرفات العقارية على الشقة المباعة.",
+  "s": "ضريبة التصرفات العقارية = مبلغ البيع بالكامل × 2.5%<br>= 3,000,000 × 2.5% = <b>75,000 ج</b>",
+  "exp": "الوعاء هنا هو مبلغ البيع بالكامل، وثمن الشراء لا يخصم منه؛ النسبة 2.5%."
+ },
+ {
+  "q": "طبيب مقيم في مصر يمتلك عيادة في العبور، ويمسك دفاتر وحسابات منتظمة، وبلغت إجمالي متحصلات العيادة خلال عام 2025 مبلغ 900 ألف جنيه، وإجمالي المدفوعات 700 ألف جنيه، وإجمالي التبرعات خلال العام 50 ألف جنيه (10000 لجامعة القاهرة، 35000 لجمعية الوفاء والأمل المصرية المشهرة قانوناً، والباقي تبرع لبناء مسجد بالحي). المطلوب: حساب وعاء الضريبة على المهن الحرة في كل حالة.",
+  "s": "<b>الحالة (1) دفاتر منتظمة:</b><br>900,000 إجمالي المتحصلات<br>(-) 700,000 المدفوعات<br>= 200,000 صافي الإيراد<br>يخصم منه التبرعات:<br>أ) جامعة القاهرة 10,000 (تخصم بالكامل لأنها جهة حكومية)<br>ب) جمعيات مشهرة: يقارن 35,000 مع 10% × 200,000 = 20,000 ويخصم الأقل = (20,000)<br><b>= وعاء الضريبة = 170,000 ج</b><br>(التبرع لبناء مسجد بالحي لا يخصم مطلقاً)<br><br><b>الحالة (2) بدون دفاتر منتظمة:</b><br>لا يعترف بالمصروفات الفعلية وتستبدل بـ10% من إجمالي المتحصلات = (90,000)<br>= 810,000 صافي الإيراد<br>(-) 10,000 جامعة القاهرة<br>(-) 35,000 جمعية مشهرة (يقارن 35,000 مع 10% × 810,000 = 81,000 ويخصم الأقل)<br><b>= وعاء الضريبة = 765,000 ج</b>",
+  "exp": "التبرع للجهات الحكومية كالجامعات يخصم بالكامل، وللجمعيات المشهرة في حدود 10% من صافي الإيراد، ولبناء المساجد لا يخصم. ومع عدم انتظام الدفاتر تستبدل المصروفات الفعلية بـ10% من إجمالي المتحصلات."
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً للاستشارات الهندسية، يمتلك سيارة يستخدمها في أغراض العمل وأغراضه الشخصية، وبلغت مصروفات السيارة خلال عام 2025 مبلغ 60 ألف جنيه. المطلوب: حساب مصروفات السيارة المعتمدة ضريبياً.",
+  "s": "مصروفات السيارة المعتمدة ضريبياً = 60,000 × 2/3 = <b>40,000 ج</b>",
+  "exp": "السيارة المستخدمة للعمل وللأغراض الشخصية يخصم ثلثا مصروفاتها (2/3)."
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً للاستشارات الهندسية، يمتلك الأصول الآتية ويستخدمها لممارسة المهنة: 400 ألف جنيه مباني، 300 ألف جنيه أصول معنوية (غير ملموسة) مشتراة، 100 ألف جنيه أجهزة حاسب آلي وبرامجه، 600 ألف جنيه آلات ومعدات هندسية، 140 ألف جنيه أثاث. المطلوب: حساب الإهلاك الضريبي على الأصول السابقة.",
+  "s": "1) إهلاك المباني = 400,000 × 5% = <b>20,000 ج</b><br>2) إهلاك الأصول المعنوية غير الملموسة = 300,000 × 10% = <b>30,000 ج</b><br>3) إهلاك أجهزة الحاسب الآلي وبرامجه = 100,000 × 50% = <b>50,000 ج</b><br>4) إهلاك الآلات والمعدات الهندسية = 600,000 × 25% = <b>150,000 ج</b><br>5) إهلاك الأثاث = 140,000 × 25% = <b>35,000 ج</b>",
+  "exp": "نسب الإهلاك الضريبي: المباني 5%، الأصول المعنوية غير الملموسة 10%، أجهزة الحاسب الآلي وبرامجه 50%، الآلات والمعدات 25%، الأثاث 25%."
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً لمزاولة مهنة المحاماة، بلغت إيرادات المكتب عن عام 2025 مبلغ 400 ألف جنيه، ومصروفات المكتب من واقع دفاتر ثبت عدم انتظامها 150 ألف جنيه، منها 50 ألف جنيه تبرع لجمعية خيرية مصرية مشهرة قانوناً. المطلوب: حساب صافي إيراد المكتب الخاضع للضريبة.",
+  "s": "لا يعترف بالمصروفات الفعلية وتستبدل بـ10% من إجمالي المتحصلات:<br>400,000 إجمالي المتحصلات<br>(-) 40,000 (10% من المتحصلات)<br>= 360,000 صافي الإيراد<br>يخصم منه التبرع للجمعية المشهرة: يقارن 50,000 مع 10% × 360,000 = 36,000 ويخصم الأقل = (36,000)<br><b>= صافي الإيراد الخاضع للضريبة = 324,000 ج</b>",
+  "exp": "مع عدم انتظام الدفاتر تستبدل المصروفات الفعلية بـ10% من إجمالي المتحصلات، والتبرع للجمعيات المشهرة يخصم في حدود 10% من صافي الإيراد."
+ },
+ {
+  "q": "شخص طبيعي يمتلك مكتباً لمزاولة مهنة المحاسبة، وبلغت مصروفات المكتب التي جرى العرف على عدم وجود مستندات لها (انتقال داخلي / بوفيه / نظافة / إكراميات) مبلغ 20 ألف جنيه، علماً بأن المصروفات الإدارية والعمومية المؤيدة بمستندات 120 ألف جنيه. المطلوب: حساب المصروفات غير المؤيدة بمستندات المعتمدة ضريبياً.",
+  "s": "المصروفات غير المؤيدة بمستندات تعتمد في حدود 7% من المصروفات الإدارية والعمومية المؤيدة بمستندات:<br>= 120,000 × 7% = <b>8,400 ج</b>",
+  "exp": "المصروفات التي جرى العرف على عدم وجود مستندات لها تعتمد في حدود 7% من المصروفات الإدارية والعمومية المؤيدة بمستندات، ولا تعتمد قيمتها الفعلية."
+ },
+ {
+  "q": "فيما يلي بيانات عن الممول محمود المصري عن عام 2023، والذي يحترف نشاط بناء العقارات بقصد بيعها: اشترى قطعة أرض مساحتها 400 م2 بسعر 1000 ج للمتر، وبنى عليها عمارة سكنية من 10 طوابق، بكل طابق شقتان: الكبرى 200 م والصغرى 100 م، وأنفق على البناء 1,600,000 ج وعلى التشطيب والمرافق 700,000 ج. باع في نهاية العام 7 شقق كبرى (200 م) بمبلغ 250,000 ج للشقة، و6 شقق صغرى (100 م) بمبلغ 1500 ج للمتر، وأنفق على الدعاية والإعلان 50,000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة.",
+  "s": "<b>1- إجمالي التكاليف:</b><br>ثمن شراء الأرض = 400 م × 1000 ج = 400,000<br>+ تكاليف البناء 1,600,000<br>+ تكاليف المرافق والتشطيب 700,000<br>= 2,700,000 ج<br><br><b>2- إجمالي المساحة:</b><br>(10 × 200) + (10 × 100) = 2,000 + 1,000 = 3,000 م2<br><br><b>3- تكلفة المتر المربع:</b> 2,700,000 ÷ 3,000 = 900 ج/م2<br><br><b>4- تكلفة الوحدة:</b><br>الشقة الكبيرة = 200 × 900 = 180,000 ج<br>الشقة الصغيرة = 100 × 900 = 90,000 ج<br><br><b>5- صافي الربح الخاضع للضريبة:</b><br>إيرادات المبيعات: شقق كبيرة 7 × 250,000 = 1,750,000<br>شقق صغيرة 6 × 100 × 1500 = 900,000<br>إجمالي الإيرادات = 2,650,000<br>(-) تكلفة المبيعات: كبيرة 7 × 180,000 = 1,260,000 + صغيرة 6 × 90,000 = 540,000 = (1,800,000)<br>= مجمل الربح = 850,000<br>(-) دعاية وإعلان (50,000)<br><b>= صافي الربح (وعاء الضريبة) = 800,000 ج</b>",
+  "exp": "في نشاط التشييد والبيع: تكلفة المتر = إجمالي التكاليف ÷ إجمالي المساحة، وتكلفة الوحدة = مساحتها × تكلفة المتر، ووعاء الضريبة = الإيرادات − تكلفة المبيعات − المصاريف البيعية والإدارية والتمويلية."
+ },
+ {
+  "q": "ممول يعمل في مجال تشييد وشراء العقارات بقصد بيعها، اشترى قطعة أرض مساحتها 700 م2 بسعر 1000 ج للمتر، وبنى عليها عمارة من 10 طوابق بكل طابق شقتين: الأولى 300 م2 والثانية 200 م2، وبلغت تكلفة البناء 1,300,000 ج، وأنفق على الدعاية والإعلان 30,000 ج ومصاريف إدارية وتمويلية 70,000 ج. باع خلال عام 2023 خمس وحدات من النوع الأول بسعر 300,000 ج للوحدة، وثلاث وحدات من النوع الثاني بسعر 200,000 ج للوحدة. المطلوب: حساب صافي الربح الخاضع للضريبة.",
+  "s": "<b>1- إجمالي التكاليف:</b> (700 × 1000) + 1,300,000 = 700,000 + 1,300,000 = 2,000,000 ج<br><b>2- إجمالي المساحة:</b> (10 × 300) + (10 × 200) = 3,000 + 2,000 = 5,000 م2<br><b>3- تكلفة المتر:</b> 2,000,000 ÷ 5,000 = 400 ج/م2<br><b>4- تكلفة الوحدة:</b> الكبيرة 300 × 400 = 120,000 ج، والصغيرة 200 × 400 = 80,000 ج<br><b>5- صافي الربح:</b><br>إيرادات: 5 × 300,000 = 1,500,000 + 3 × 200,000 = 600,000 → 2,100,000<br>(-) تكلفة المبيعات: 5 × 120,000 = 600,000 + 3 × 80,000 = 240,000 → (840,000)<br>= مجمل الربح 1,260,000<br>(-) دعاية وإعلان (30,000) ومصاريف إدارية وتمويلية (70,000)<br><b>= صافي الربح = 1,160,000 ج</b>",
+  "exp": "نفس خطوات نشاط التشييد: تكلفة المتر، ثم تكلفة الوحدة، ثم الإيرادات ناقص تكلفة المبيعات ناقص المصاريف."
+ },
+ {
+  "q": "ممول اشترى قطعة أرض مساحتها 2000 م2 بسعر 500 ج للمتر المربع، وقام بتقسيمها بعد استبعاد 25% من مساحتها للطرق والشوارع الجانبية إلى 10 قطع متساوية، وأنفق على التمهيد والتسوية 300,000 ج وعلى المرافق 200,000 ج. باع خلال العام 7 قطع بسعر بيع 1200 ج للمتر، وأنفق 10,000 ج للدعاية والإعلان. المطلوب: حساب صافي الربح الخاضع للضريبة.",
+  "s": "<b>1- إجمالي تكاليف الأرض:</b><br>= ثمن الأرض (2000 × 500 = 1,000,000) + تمهيد وتسوية 300,000 + مرافق 200,000 = 1,500,000 ج<br><b>2- صافي المساحة الصالحة للبيع:</b> 2000 × 75% = 1,500 م2<br><b>3- تكلفة المتر:</b> 1,500,000 ÷ 1,500 = 1,000 ج/م2<br><b>4- مساحة القطعة الواحدة:</b> 1,500 ÷ 10 = 150 م2<br><b>5- صافي الربح:</b><br>إيرادات المبيعات = 7 قطع × 150 م2 × 1200 ج = 1,260,000<br>(-) تكلفة المبيعات = 7 × 150 × 1000 = (1,050,000)<br>= مجمل الربح = 210,000<br>(-) دعاية وإعلان (10,000)<br><b>= صافي الربح (وعاء الضريبة) = 200,000 ج</b>",
+  "exp": "في تقسيم الأراضي: المساحة الصالحة للبيع = المساحة الكلية × متمم النسبة المستبعدة، وتكلفة المتر = إجمالي التكاليف ÷ المساحة الصالحة للبيع."
+ },
+ {
+  "q": "اشترى أحد الممولين قطعة أرض مساحتها 2500 م2 بسعر إجمالي 5 مليون ج في 2022/1/1، وبلغت العمولة والسمسرة 2% من ثمن الشراء ورسوم التسجيل 250,000 ج وأتعاب المحاماة 50,000 ج. وبعد إتمام إجراءات التسجيل قام الممول بتقسيم الأرض إلى خمس قطع متساوية بعد استبعاد 20% من مساحتها للطرق والشوارع، وتكلف مبلغ مليون ج في تمهيد وتسوية ورصف الطرق الداخلية، وبلغت مصروفات توصيل الكهرباء وإدخال المياه والصرف الصحي 600,000 ج. باع 4 قطع في عام 2023 بسعر 5000 ج للمتر المربع بعد أن أنفق مصروفات دعاية وإعلان 400,000 ج وفوائد قروض تمويلية 200,000 ج. المطلوب: حساب صافي الربح الخاضع للضريبة.",
+  "s": "<b>1- إجمالي تكاليف الأرض:</b><br>ثمن الأرض 5,000,000 + عمولة 2% (100,000) + رسوم تسجيل 250,000 + أتعاب محاماة 50,000 + تمهيد وتسوية 1,000,000 + توصيل كهرباء ومياه 600,000 = 7,000,000 ج<br><b>2- صافي المساحة الصالحة للبيع:</b> 2500 × 80% = 2,000 م2<br><b>3- تكلفة المتر:</b> 7,000,000 ÷ 2,000 = 3,500 ج/م2<br><b>4- مساحة القطعة:</b> 2,000 ÷ 5 = 400 م2<br><b>5- صافي الربح:</b><br>إيرادات = 4 × 400 × 5000 = 8,000,000<br>(-) تكلفة المبيعات = 4 × 400 × 3500 = (5,600,000)<br>= مجمل الربح = 2,400,000<br>(-) دعاية وإعلان (400,000) وفوائد قروض (200,000)<br><b>= صافي الربح = 1,800,000 ج</b>",
+  "exp": "كل تكاليف الحصول على الأرض وتجهيزها (عمولة، تسجيل، محاماة، تمهيد، مرافق) تدخل في التكلفة قبل حساب تكلفة المتر."
+ },
+ {
+  "q": "تعاقد أحد المقاولين في بداية عام 2022 على إنشاء كوبري في محافظة الجيزة بقيمة تعاقدية 50 مليون ج وبتكاليف مقدرة 40 مليون، ويستغرق الإنشاء سنتين 2022 و2023. تم الانتهاء من الأعمال الخرسانية في نهاية 2022 بتكاليف فعلية من واقع المستخلصات 24 مليون ج، وتم تنفيذ الكوبري والانتهاء منه بالكامل في نهاية 2023 وبلغت التكاليف الفعلية خلال 2023 مبلغ 18 مليون ج. المطلوب: حساب صافي الربح الخاضع للضريبة في 2022 و2023.",
+  "s": "<b>أولاً: عام 2022 (الربح التقديري)</b><br>1- الربح التقديري للعقد كله = 50 − 40 = 10 مليون ج<br>2- نسبة الإنجاز = (24 ÷ 40) × 100 = 60%<br>3- الربح التقديري لعام 2022 = 10 × 60% = <b>6 مليون ج</b><br><br><b>ثانياً: عام 2023 (السنة الأخيرة — الربح الفعلي)</b><br>1- التكاليف الفعلية للعقد كله = 24 + 18 = 42 مليون ج<br>2- الربح الفعلي للعقد كله = 50 − 42 = 8 مليون ج<br>3- الربح الخاضع للضريبة عام 2023 = 8 − 6 = <b>2 مليون ج</b>",
+  "exp": "العقود طويلة الأجل: في السنوات الأولى يخضع الربح التقديري (الربح الكلي × نسبة الإنجاز)، وفي السنة الأخيرة يخضع الربح الفعلي للعقد ناقص ما سبق خضوعه."
+ },
+ {
+  "q": "تعاقد أحد المقاولين في بداية عام 2022 على إنشاء مجمع سكني بقيمة تعاقدية 100 مليون ج على أن ينتهي من أعمال المقاولة خلال 24 شهراً، وتقدر تكاليفها بمبلغ 80 مليون ج. في نهاية 2022 تم تنفيذ الجزء الأول من المقاولة (الأعمال الخرسانية) وبلغت تكاليفها الفعلية من واقع المستخلصات 60 مليون ج، وتم الانتهاء من بناء المجمع بالكامل في نهاية 2023 وبلغت التكاليف الفعلية خلال 2023 مبلغ 30 مليون ج. المطلوب: حساب صافي الربح الخاضع للضريبة في 2022 و2023.",
+  "s": "<b>أولاً: عام 2022 (تقديري)</b><br>1- الربح التقديري للعقد كله = 100 − 80 = 20 مليون ج<br>2- نسبة الإنجاز = (60 ÷ 80) × 100 = 75%<br>3- الربح التقديري لعام 2022 = 20 × 75% = <b>15 مليون ج</b><br><br><b>ثانياً: عام 2023 (السنة الأخيرة)</b><br>1- التكاليف الفعلية للعقد كله = 60 + 30 = 90 مليون ج<br>2- الربح الفعلي للعقد كله = 100 − 90 = 10 مليون ج<br>3- الربح الخاضع للضريبة عام 2023 = 10 − 15 = <b>(5 مليون ج) خسارة</b>",
+  "exp": "في السنة الأخيرة يقارن الربح الفعلي بما سبق خضوعه؛ لو الفعلي أقل يبقى الفرق خسارة لا تخضع."
+ },
+ {
+  "q": "ممول شخص طبيعي بلغت صافي إيراداته من أنشطته المختلفة عن عام 2025 مبلغ 460,000 جنيه. المطلوب: حساب الضريبة المستحقة على الممول.",
+  "s": "<b>الضريبة المستحقة:</b><br>40,000 الأولى: معفاة<br>15,000 التالية × 10% = 1,500<br>15,000 التالية × 15% = 2,250<br>130,000 التالية × 20% = 26,000<br>200,000 التالية × 22.5% = 45,000<br>الباقي 60,000 × 25% = 15,000<br><b>= إجمالي الضريبة المستحقة = 89,750 ج</b>",
+  "exp": "شرائح ضريبة دخل الأشخاص الطبيعيين: أول 40,000 معفاة، ثم 15,000 بـ10%، ثم 15,000 بـ15%، ثم 130,000 بـ20%، ثم 200,000 بـ22.5%، وما زاد بـ25%."
+ },
+ {
+  "q": "السيد سامح المصري مهندس مقيم في مصر، يمتلك مكتب استشاري هندسي بجانب مكتب لتسويق العقارات، وقدمت البيانات التالية عن عام 2023: (1) صافي الإيرادات من مكتبه الاستشاري 150,000 ج، بينما حقق نشاطه من مكتب التسويق العقاري صافي خسارة 200,000 ج. (2) حصل على مرتبات من الجهة التي يعمل بها بلغ الخاضع منها للضريبة 60,000 ج. المطلوب: تحديد وعاء الضريبة وحساب الضريبة المستحقة.",
+  "s": "الوعاء الضريبي = صافي إيراد المرتبات + صافي إيراد المهن الحرة + صافي إيراد النشاط التجاري والصناعي.<br><br>صافي المرتبات = 60,000<br>صافي إيرادات المهن الحرة = 150,000<br>صافي خسارة النشاط التجاري = (200,000)<br>= الناتج خسارة (50,000) ترحل للعام القادم ولا تخصم من المرتبات<br><b>الوعاء الخاضع للضريبة = 60,000 ج</b><br><br>الضريبة المستحقة:<br>40,000 معفاة<br>15,000 × 10% = 1,500<br>5,000 × 15% = 750<br><b>= 2,250 ج</b>",
+  "exp": "خسارة النشاط التجاري لا تخصم من المرتبات؛ ترحل للعام القادم، ويبقى الخاضع هو المرتبات والمهن الحرة الرابحة."
+ },
+ {
+  "q": "منحت إحدى الشركات لأحد موظفيها سيارة لاستخدامه الشخصي بلغت قيمتها 4,000,000 ج، وكانت مصروفاتها خلال العام: 60,000 إهلاك، 30,000 وقود وزيوت، 10,000 تأمين، 50,000 صيانة دورية، 400,000 عمرة للماتور. المطلوب: حساب قيمة الميزة العينية السنوية الخاضعة للضريبة.",
+  "s": "مصروفات تشغيل السيارة خلال السنة = 60,000 + 30,000 + 10,000 = 100,000 ج<br>إذن قيمة الميزة العينية السنوية الخاضعة للضريبة = 100,000 × 20% = <b>20,000 ج</b>",
+  "exp": "الميزة العينية للسيارة = 20% من مصروفات تشغيلها (الإهلاك والوقود والزيوت والتأمين)، أما الصيانة والعمرة فليست من مصروفات التشغيل."
+ },
+ {
+  "q": "منحت إحدى الشركات لأحد موظفيها هاتفاً محمولاً لاستخدامه الشخصي بلغت قيمته 60,000 ج، وقيمة فواتير التشغيل خلال السنة 90,000 ج. المطلوب: حساب قيمة الميزة العينية الشهرية الخاضعة للضريبة.",
+  "s": "قيمة فواتير التشغيل خلال السنة = 90,000 ج<br>قيمة الميزة العينية السنوية = 90,000 × 20% = 18,000 ج<br>قيمة الميزة العينية الشهرية = 18,000 ÷ 12 = <b>1,500 ج</b>",
+  "exp": "الميزة العينية للهاتف المحمول = 20% من قيمة فواتير التشغيل، وتقسم على 12 لحساب الشهري."
+ },
+ {
+  "q": "منحت إحدى الشركات لأحد موظفيها 2000 سهم من أسهم الشركة بقيمة 200 جنيه للسهم، علماً بأن القيمة السوقية للسهم في بداية السنة 250 جنيه، والقيمة السوقية للسهم في تاريخ الشراء 260 جنيه، والقيمة الاسمية للسهم 150 جنيه. المطلوب: حساب قيمة الميزة العينية الخاضعة للضريبة.",
+  "s": "قيمة الميزة العينية = 2000 سهم × (260 − 200) = <b>120,000 ج</b>",
+  "exp": "ميزة الأسهم = عدد الأسهم × (القيمة السوقية وقت الحصول − القيمة التي دفعها الموظف)."
+ },
+ {
+  "q": "حصل أحد العاملين من الشركة التي يعمل بها على قرض قيمته 300,000 جنيه بمعدل فائدة 3%، علماً بأنه حصل على المبالغ الآتية خلال الستة أشهر الماضية: 60,000 أجر أساسي، 30,000 حوافز إنتاج، 40,000 مكافآت ومنح، 70,000 بدلات وعلاوات. المطلوب: حساب قيمة الميزة العينية الخاضعة للضريبة.",
+  "s": "إجمالي ما حصل عليه العامل خلال الستة أشهر = 60,000 + 30,000 + 40,000 + 70,000 = 200,000 ج<br>قيمة الميزة العينية = (300,000 − 200,000) × (7% − 3%) = 100,000 × 4% = <b>4,000 ج</b>",
+  "exp": "ميزة القرض = (قيمة القرض − ما حصل عليه العامل) × (سعر الفائدة المعلن 7% − الفائدة المحملة به)."
+ }
+];// State
+      let score = parseInt(sessionStorage.getItem("quiz_score_v3")) || 0;
+      let answersState =
+        JSON.parse(sessionStorage.getItem("answers_state_v3")) || {};
+
+      function updateScore(points) {
+        score += points;
+        sessionStorage.setItem("quiz_score_v3", score);
+        document.getElementById("score-counter").innerText = score;
+      }
+
+      function resetProgress() {
+        sessionStorage.clear();
+        location.reload();
+      }
+
+      function saveAnswer(qId, isCorrect, selectedStr) {
+        answersState[qId] = { correct: isCorrect, selected: selectedStr };
+        sessionStorage.setItem(
+          "answers_state_v3",
+          JSON.stringify(answersState),
+        );
+      }
+
+      // ================= Rendering: lazy, per-card =================
+      const LABELS = ["أ", "ب", "ج", "د"];
+      const CHUNK = 6;
+      const mounted = { mcq: 0, tf: 0, essay: 0 };
+      const lists = { mcq: mcqData, tf: tfData, essay: essayData, review: [] };
+      let essayAllOpen = false;
+      let observer = null;
+
+      function typeset(nodes) {
+        if (window.MathJax && MathJax.typesetPromise) {
+          try {
+            MathJax.typesetPromise(nodes).catch(function () {});
+          } catch (e) {}
+        }
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hintBlock(qId, hint) {
+        return (
+          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> <span class="math-text">' +
+          (hint || "راجع القوانين المرتبطة بالسؤال.") +
+          "</span></div>"
+        );
+      }
+
+      function explanationBlock(state, isCorrect, q) {
+        if (!state) return "";
+        var tone = isCorrect
+          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
+          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
+        var head = isCorrect ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة — الإجابة الصحيحة موضّحة بالأخضر";
+        var body = "";
+        if (q.h) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>ليه؟</strong> <span class="math-text">' +
+            q.h +
+            "</span></p>";
+        }
+        if (q.lec) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed mt-2 bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>من المحاضرة:</strong> <span class="math-text">' +
+            q.lec +
+            "</span></p>";
+        }
+        return '<div class="mt-4 p-4 rounded-xl border ' + tone + '"><h4 class="font-bold text-sm sm:text-base mb-2">' + head + "</h4>" + body + "</div>";
+      }
+
+      // ---------- MCQ card ----------
+      function cardMCQ(idx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        var state = answersState[qId];
+        var optsHtml = "";
+
+        q.o.forEach(function (opt, optIdx) {
+          var isAns = optIdx === q.a;
+          var label = LABELS[optIdx] || "";
+          var btnClass =
+            "w-full text-right p-3 sm:p-4 border rounded-xl transition-all font-bold outline-none flex items-center gap-3 text-sm sm:text-base overflow-hidden ";
+          var labelClass =
+            "px-2.5 py-0.5 rounded text-xs sm:text-sm font-extrabold border shrink-0 ";
+
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300 shadow-sm";
+              labelClass +=
+                "bg-green-200 dark:bg-green-800 border-green-300 dark:border-green-700 text-green-800 dark:text-green-100";
+            } else if (state.selected === opt) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 line-through opacity-80";
+              labelClass +=
+                "bg-red-200 dark:bg-red-800 border-red-300 dark:border-red-700 text-red-800 dark:text-red-100";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+              labelClass +=
+                "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-500";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
+            labelClass +=
+              "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
+          }
+
+          optsHtml +=
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleMCQ(' +
+            idx +
+            "," +
+            optIdx +
+            ')" class="' +
+            btnClass +
+            '"><span class="' +
+            labelClass +
+            '">' +
+            label +
+            '</span><span class="math-text">' +
+            opt +
+            "</span></button>";
+        });
+
+        var isCorrect = state ? state.selected === q.o[q.a] : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-blue-500 dark:bg-blue-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          optsHtml +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- TF card ----------
+      function cardTF(idx) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        var state = answersState[qId];
+
+        function renderBtn(isTrueBtn) {
+          var isAns = isTrueBtn === q.a;
+          var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
+          var btnClass =
+            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
+            } else if (state.selected === isTrueBtn) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
+          }
+          return (
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleTF(' +
+            idx +
+            "," +
+            isTrueBtn +
+            ')" class="' +
+            btnClass +
+            '">' +
+            label +
+            "</button>"
+          );
+        }
+
+        var isCorrect = state ? state.selected === q.a : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 gap-3">' +
+          '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-green-500 dark:bg-green-600 px-2 py-0.5 rounded ml-2 text-xs">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          renderBtn(true) +
+          renderBtn(false) +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- Essay card ----------
+      function cardEssay(idx) {
+        var q = essayData[idx];
+        var qId = "essay_" + idx;
+        var state = answersState[qId];
+        var open = !!state || essayAllOpen;
+
+        var answer = "";
+        if (open) {
+          answer =
+            '<div id="sol-' +
+            qId +
+            '" class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl mt-4">' +
+            '<h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">الإجابة</h4>' +
+            '<div class="answer-box essay-text text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+            q.s +
+            "</div>" +
+            (q.exp
+              ? '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700"><h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-2">الشرح</h4><div class="answer-box essay-text text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+                q.exp +
+                "</div></div>"
+              : "") +
+            "</div>";
+        }
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 border-r-4 border-blue-500 border-y border-l border-slate-200 dark:border-slate-700 dark:border-r-blue-500">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose mb-5">' +
+          '<span class="text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded text-xs ml-2 border border-blue-100 dark:border-blue-800">سؤال ' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          (open
+            ? ""
+            : '<button onclick="showEssay(' +
+              idx +
+              ')" class="w-full bg-slate-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-400 font-bold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-600 text-sm sm:text-base">إظهار الإجابة</button>') +
+          answer +
+          "</div>"
+        );
+      }
+
+      function cardFor(tab, idx) {
+        if (tab === "mcq") return cardMCQ(idx);
+        if (tab === "tf") return cardTF(idx);
+        return cardEssay(idx);
+      }
+
+      // ---------- Lazy mounting ----------
+      function ensureObserver() {
+        if (!observer) {
+          observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var id = e.target.id || "";
+                var tab = id.replace("sentinel-", "");
+                if (lists[tab]) {
+                  observer.unobserve(e.target);
+                  appendChunk(tab);
+                }
+              });
+            },
+            { rootMargin: "900px 0px" },
+          );
+        }
+        return observer;
+      }
+
+      function appendChunk(tab) {
+        var data = lists[tab];
+        var container = document.getElementById(tab + "-container");
+        var start = mounted[tab];
+        if (!container || start >= data.length) return;
+        var end = Math.min(start + CHUNK, data.length);
+        var html = "";
+        for (var i = start; i < end; i++) html += cardFor(tab, i);
+
+        var sentinel = document.getElementById("sentinel-" + tab);
+        if (sentinel) sentinel.remove();
+        container.insertAdjacentHTML("beforeend", html);
+        mounted[tab] = end;
+
+        var nodes = Array.prototype.slice.call(container.children, start, end);
+        typeset(nodes);
+
+        if (end < data.length) {
+          var s = document.createElement("div");
+          s.id = "sentinel-" + tab;
+          s.className =
+            "h-1 w-full " + (tab === "tf" ? "col-span-full" : "");
+          container.appendChild(s);
+          ensureObserver().observe(s);
+        }
+      }
+
+      function mountTab(tab) {
+        if (mounted[tab] > 0) return;
+        appendChunk(tab);
+      }
+
+      function refreshCard(tab, idx) {
+        var qId = tab + "_" + idx;
+        var el = document.getElementById("card-" + qId);
+        if (!el) return;
+        var tmp = document.createElement("div");
+        tmp.innerHTML = cardFor(tab, idx);
+        var fresh = tmp.firstElementChild;
+        el.replaceWith(fresh);
+        typeset([fresh]);
+      }
+
+      // ---------- Interaction ----------
+      function handleMCQ(idx, optIdx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = optIdx === q.a;
+        saveAnswer(qId, isCorrect, q.o[optIdx]);
+        if (isCorrect) updateScore(5);
+        refreshCard("mcq", idx);
+      }
+
+      function handleTF(idx, val) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = val === q.a;
+        saveAnswer(qId, isCorrect, val);
+        if (isCorrect) updateScore(5);
+        refreshCard("tf", idx);
+      }
+
+      function showEssay(idx) {
+        var qId = "essay_" + idx;
+        saveAnswer(qId, true, "viewed");
+        refreshCard("essay", idx);
+      }
+
+      function revealAllEssays() {
+        essayAllOpen = !essayAllOpen;
+        var btn = document.getElementById("essay-reveal-all");
+        if (btn) btn.innerText = essayAllOpen ? "إخفاء كل الإجابات" : "إظهار كل الإجابات";
+        for (var i = 0; i < mounted.essay; i++) refreshCard("essay", i);
+      }
+
+
+      function jumpTo(tab, idx) {
+        switchTab(tab);
+        var guard = 0;
+        while (mounted[tab] <= idx && guard++ < 80) appendChunk(tab);
+        setTimeout(function () {
+          var el = document.getElementById("card-" + tab + "_" + idx);
+          if (el) {
+            el.scrollIntoView({ block: "center" });
+            el.classList.add("ring-4", "ring-blue-400");
+            setTimeout(function () { el.classList.remove("ring-4", "ring-blue-400"); }, 2500);
+          }
+        }, 200);
+      }
+
+      function toggleHint(qId) {
+        var el = document.getElementById("hint-" + qId);
+        if (el) el.classList.toggle("hidden");
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        var t = document.getElementById("tab-" + tabId);
+        if (t) t.classList.add("active");
+        document.querySelectorAll(".tab-content").forEach(function (c) {
+          c.classList.add("hidden");
+        });
+        var c = document.getElementById("content-" + tabId);
+        if (c) c.classList.remove("hidden");
+        if (lists[tabId]) mountTab(tabId);
+      }
+
+      // ---------- Init ----------
+      function initCounts() {
+        var set = function (id, n) {
+          var el = document.getElementById(id);
+          if (el) el.innerText = el.innerText.replace(/\(\d+\)/, "(" + n + ")");
+        };
+        set("tab-mcq", mcqData.length);
+        set("tab-tf", tfData.length);
+        set("tab-essay", essayData.length);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("score-counter").innerText = score;
+        initCounts();
+        mountTab("mcq");
+      });
+
+    </script>
+  </body>
+</html>
+
