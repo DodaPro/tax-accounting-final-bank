@@ -93,6 +93,38 @@
         font-weight: 700;
         margin-bottom: 6px;
       }
+      .explain-link {
+        display: inline-block;
+        margin-top: 2px;
+        font-size: 0.8rem;
+        text-decoration: underline;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+      .explain-link:hover {
+        opacity: 1;
+      }
+      @media (max-width: 640px) {
+        .explain-body,
+        .explain-body p,
+        .explain-body li,
+        .explain-body .ans-line {
+          font-size: 11.5px !important;
+          line-height: 1.75 !important;
+        }
+        .explain-body .sol-title {
+          font-size: 11.5px !important;
+          margin: 8px 0 3px;
+        }
+        .explain-link {
+          font-size: 12px;
+        }
+      }
       .sol-title {
         font-weight: 700;
         margin: 10px 0 4px;
@@ -2043,7 +2075,20 @@
         return '<li><span class="sn">' + i + '.</span><span class="st">' + body + "</span></li>";
       }
 
-      function explanationBlock(state, isCorrect, q) {
+      function toggleExplain(qId) {
+        var body = document.getElementById("exbody-" + qId);
+        var btn = document.getElementById("exbtn-" + qId);
+        if (!body || !btn) return;
+        if (body.classList.contains("hidden")) {
+          body.classList.remove("hidden");
+          btn.textContent = "إخفاء الشرح";
+        } else {
+          body.classList.add("hidden");
+          btn.textContent = "عرض الشرح";
+        }
+      }
+
+      function explanationBlock(state, isCorrect, q, qId) {
         if (!state) return "";
         var tone = q.answerLine
           ? "bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200"
@@ -2057,16 +2102,16 @@
             : "❌ إجابة خاطئة — شوف التوضيح";
         var body = "";
 
-        if (q.answerLine) {
-          body +=
-            '<p class="ans-line">' + escPct(q.answerLine) + "</p>";
-        } else {
-          body +=
-            '<p class="ans-line">الإجابة الصحيحة: (' +
+        var ansLine = q.answerLine
+          ? escPct(String(q.answerLine).split(".")[0] + ".")
+          : 'الإجابة الصحيحة: (' +
             LABELS[q.a] +
             ') <span class="math-text">' +
             escPct(q.o[q.a]) +
-            "</span></p>";
+            "</span>";
+        if (q.answerLine) {
+          body +=
+            '<p class="ans-line">' + escPct(q.answerLine) + "</p>";
         }
 
         if (q.steps && q.steps.length) {
@@ -2111,11 +2156,18 @@
         return (
           '<div class="mt-4 p-4 rounded-xl border ' +
           tone +
-          '"><h4 class="font-bold text-sm sm:text-base mb-2">' +
-          head +
-          "</h4>" +
+          '"><p class="ans-line">' +
+          ansLine +
+          '</p><button type="button" id="exbtn-' +
+          qId +
+          '" class="explain-link" onclick="toggleExplain(\'' +
+          qId +
+          "')\">عرض الشرح</button>" +
+          '<div id="exbody-' +
+          qId +
+          '" class="explain-body hidden mt-3">' +
           body +
-          "</div>"
+          "</div></div>"
         );
       }
 
@@ -2201,7 +2253,7 @@
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
           optsHtml +
           "</div>" +
-          explanationBlock(state, isCorrect, q) +
+          explanationBlock(state, isCorrect, q, qId) +
           "</div>"
         );
       }
@@ -2272,7 +2324,7 @@
           renderBtn(true) +
           renderBtn(false) +
           "</div>" +
-          explanationBlock(state, isCorrect, q) +
+          explanationBlock(state, isCorrect, q, qId) +
           "</div>"
         );
       }
