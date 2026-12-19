@@ -2079,11 +2079,11 @@
         var body = document.getElementById("exbody-" + qId);
         var btn = document.getElementById("exbtn-" + qId);
         if (!body || !btn) return;
-        if (body.classList.contains("hidden")) {
-          body.classList.remove("hidden");
+        if (body.style.display === "none") {
+          body.style.display = "";
           btn.textContent = "إخفاء الشرح";
         } else {
-          body.classList.add("hidden");
+          body.style.display = "none";
           btn.textContent = "عرض الشرح";
         }
       }
@@ -2165,7 +2165,7 @@
           "')\">عرض الشرح</button>" +
           '<div id="exbody-' +
           qId +
-          '" class="explain-body hidden mt-3">' +
+          '" class="explain-body mt-3" style="display: none">' +
           body +
           "</div></div>"
         );
