@@ -2138,6 +2138,18 @@
         return '<li><span class="sn">' + i + '.</span><span class="st">' + body + "</span></li>";
       }
 
+      function toggleLaw(n) {
+        var body = document.getElementById("lawbody-" + n);
+        var btn = document.getElementById("lawbtn-" + n);
+        if (!body || !btn) return;
+        if (body.style.display === "none") {
+          body.style.display = "";
+          btn.textContent = "إخفاء الشرح";
+        } else {
+          body.style.display = "none";
+          btn.textContent = "عرض الشرح";
+        }
+      }
       function toggleExplain(qId) {
         var body = document.getElementById("exbody-" + qId);
         var btn = document.getElementById("exbtn-" + qId);
