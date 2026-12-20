@@ -286,11 +286,11 @@
           اختياري (69)
         </button>
         <button
-          onclick="switchTab('p1')"
-          id="tab-p1"
+          onclick="switchTab('practice'); renderPractice();"
+          id="tab-practice"
           class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
         >
-          الجزء الأول (41)
+          ✍️ حل الأسئلة
         </button>
         <button
           onclick="switchTab('essay')"
@@ -320,6 +320,20 @@
     <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
       <section id="content-mcq" class="tab-content block">
         <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
+      </section>
+
+      <section id="content-practice" class="tab-content hidden">
+        <div class="mb-6 text-center">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-900 dark:text-blue-300 mb-2">حل الأسئلة بنفسك</h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm">اختار الإجابة وهتعرف صح ولا غلط، ويظهر الحل. مفيش إجابة ظاهرة قبل ما تختار.</p>
+          <div class="mt-3 flex items-center justify-center gap-3">
+            <span id="practice-score" class="text-sm font-bold text-slate-700 dark:text-slate-300">0 من 0</span>
+            <button onclick="resetPractice()" class="px-4 py-2 rounded-lg bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/50 transition font-bold text-xs sm:text-sm">
+              🔄 ابدأ من الأول
+            </button>
+          </div>
+        </div>
+        <div id="practice-container" class="space-y-4 sm:space-y-6"></div>
       </section>
 
       <section id="content-tf" class="tab-content hidden">
@@ -2561,6 +2575,99 @@
       });
 
     </script>
-  </body>
+  
+    <script>
+      // ---------- وضع الحل: الأسئلة من غير إجابات ظاهرة ----------
+      var practiceState = {};
+
+      function practiceEsc(t) {
+        return String(t == null ? "" : t)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function practiceCard(q, idx) {
+        var st = practiceState[idx];
+        var html = '<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 sm:p-6">';
+        html += '<div class="flex items-start gap-2 mb-3"><span class="text-white bg-slate-500 dark:bg-slate-600 px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-bold shrink-0">' + (idx + 1) + '</span>';
+        html += '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' + practiceEsc(q.q) + '</h3></div>';
+        html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">';
+        for (var i = 0; i < q.o.length; i++) {
+          var cls = "flex items-start gap-2 rounded-xl border px-3 py-2 text-right w-full ";
+          var mark = "";
+          if (!st) {
+            cls += "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-400 cursor-pointer";
+          } else if (i === q.a) {
+            cls += "border-green-400 dark:border-green-700 bg-green-50 dark:bg-green-900/20";
+            mark = ' <span class="font-extrabold">✓</span>';
+          } else if (i === st.picked) {
+            cls += "border-red-400 dark:border-red-700 bg-red-50 dark:bg-red-900/20";
+            mark = ' <span class="font-extrabold">✗</span>';
+          } else {
+            cls += "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 opacity-70";
+          }
+          html += '<button type="button" class="' + cls + '"' + (st ? " disabled" : ' onclick="answerPractice(' + idx + ',' + i + ')"') + '>';
+          html += '<span class="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">' + ["أ", "ب", "ج", "د"][i] + '</span>';
+          html += '<span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 text-right">' + practiceEsc(q.o[i]) + mark + '</span>';
+          html += '</button>';
+        }
+        html += '</div>';
+        if (st) {
+          html += '<div class="mt-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3">';
+          html += '<p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">' + (st.correct ? "✅ إجابة صحيحة" : "❌ الإجابة الصح: " + practiceEsc(q.o[q.a])) + '</p>';
+          var steps = q.steps || [];
+          if (steps.length) {
+            html += '<p class="font-bold text-slate-800 dark:text-slate-200 mt-2 mb-1">خطوات الحل</p><ul class="list-disc list-inside space-y-1 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl">';
+            for (var k = 0; k < steps.length; k++) html += '<li>' + practiceEsc(steps[k]) + '</li>';
+            html += '</ul>';
+          }
+          if (q.howto) html += '<p class="mt-2 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300"><span class="font-bold">إزاي تحلها في سؤال مشابه: </span>' + practiceEsc(q.howto) + '</p>';
+          if (q.lec) html += '<p class="mt-2 text-xs sm:text-sm leading-7 text-slate-600 dark:text-slate-400"><span class="font-bold">القاعدة: </span>' + practiceEsc(q.lec) + '</p>';
+          html += '</div>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderPractice() {
+        var box = document.getElementById("practice-container");
+        if (!box) return;
+        if (box.getAttribute("data-built") === "1") return;
+        var html = "";
+        for (var i = 0; i < mcqData.length; i++) html += practiceCard(mcqData[i], i);
+        box.innerHTML = html;
+        box.setAttribute("data-built", "1");
+        updatePracticeScore();
+      }
+
+      function answerPractice(idx, optIdx) {
+        if (practiceState[idx]) return;
+        practiceState[idx] = { picked: optIdx, correct: optIdx === mcqData[idx].a };
+        var box = document.getElementById("practice-container");
+        var cards = box.children;
+        var tmp = document.createElement("div");
+        tmp.innerHTML = practiceCard(mcqData[idx], idx);
+        cards[idx].replaceWith(tmp.firstElementChild);
+        updatePracticeScore();
+      }
+
+      function updatePracticeScore() {
+        var el = document.getElementById("practice-score");
+        if (!el) return;
+        var done = 0, right = 0;
+        for (var k in practiceState) {
+          done++;
+          if (practiceState[k].correct) right++;
+        }
+        el.innerText = right + " صح من " + done + " محلول (إجمالي " + mcqData.length + ")";
+      }
+
+      function resetPractice() {
+        practiceState = {};
+        var box = document.getElementById("practice-container");
+        if (box) { box.innerHTML = ""; box.removeAttribute("data-built"); }
+        renderPractice();
+      }
+    </script>
+</body>
 </html>
 
